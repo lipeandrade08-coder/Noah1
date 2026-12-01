@@ -32,7 +32,7 @@ const PARTY_CONFIG = {
     address: "R. Alberto Barbeta, 1400 - Jardim Coelho Neto",
     cityState: "Guaratinguetá - SP",
     postalCode: "12514-010",
-    reference: "Rua ao lado do mercado Shibata.",
+    reference: "Subida ao lado do mercado Shibata, com a placa da SAEG.",
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=R.%20Alberto%20Barbeta%2C%201400%20-%20Jardim%20Coelho%20Neto%2C%20Guaratinguet%C3%A1%20-%20SP%2C%2012514-010",
     wazeUrl: "https://waze.com/ul?q=R.%20Alberto%20Barbeta%2C%201400%20-%20Jardim%20Coelho%20Neto%2C%20Guaratinguet%C3%A1%20-%20SP%2C%2012514-010"
   },
