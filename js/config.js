@@ -28,11 +28,13 @@ const PARTY_CONFIG = {
 
   // Local do Evento
   location: {
-    name: "Espaço Geová Jireh",
-    address: "Rua Jose Verza, 109 - Santa Luzia",
+    name: "Associação Desportiva dos Servidores do SAEG",
+    address: "R. Alberto Barbeta, 1400 - Jardim Coelho Neto",
     cityState: "Guaratinguetá - SP",
-    googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Espa%C3%A7o+Geov%C3%A1+Jireh+Rua+Jose+Verza+109+Guaratinguet%C3%A1+SP",
-    wazeUrl: "https://waze.com/ul?q=Rua+Jose+Verza+109+Guaratingueta"
+    postalCode: "12514-010",
+    reference: "Rua ao lado do mercado Shibata.",
+    googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=R.%20Alberto%20Barbeta%2C%201400%20-%20Jardim%20Coelho%20Neto%2C%20Guaratinguet%C3%A1%20-%20SP%2C%2012514-010",
+    wazeUrl: "https://waze.com/ul?q=R.%20Alberto%20Barbeta%2C%201400%20-%20Jardim%20Coelho%20Neto%2C%20Guaratinguet%C3%A1%20-%20SP%2C%2012514-010"
   },
 
   // Integração com o Google Sheets (cole aqui a URL do seu Google Apps Script)

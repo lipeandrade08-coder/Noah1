@@ -148,6 +148,9 @@ function initPartyConfig() {
   const timeTextEl = document.getElementById("event-time-text");
   const locNameEl = document.getElementById("location-name-text");
   const locAddrEl = document.getElementById("location-address-text");
+  const locRefEl = document.getElementById("location-reference-text");
+  const address = [PARTY_CONFIG.location?.address, PARTY_CONFIG.location?.cityState, PARTY_CONFIG.location?.postalCode].filter(Boolean).join(", ");
+  const fullAddress = `${PARTY_CONFIG.location?.name}, ${address}${PARTY_CONFIG.location?.reference ? ` (${PARTY_CONFIG.location.reference})` : ""}`;
   const tipDressEl = document.getElementById("tip-dresscode");
   const tipClothEl = document.getElementById("tip-clothingsize");
   const tipShoeEl = document.getElementById("tip-shoesize");
@@ -157,8 +160,9 @@ function initPartyConfig() {
   if (timeTextEl) timeTextEl.textContent = PARTY_CONFIG.timeFormatted;
   if (locNameEl && PARTY_CONFIG.location) locNameEl.textContent = PARTY_CONFIG.location.name;
   if (locAddrEl && PARTY_CONFIG.location) {
-    locAddrEl.textContent = `${PARTY_CONFIG.location.address} - ${PARTY_CONFIG.location.cityState}`;
+    locAddrEl.textContent = address;
   }
+  if (locRefEl) locRefEl.textContent = PARTY_CONFIG.location?.reference || "";
   if (tipDressEl && PARTY_CONFIG.tips) tipDressEl.textContent = PARTY_CONFIG.tips.dressCode;
   if (tipClothEl && PARTY_CONFIG.tips) tipClothEl.textContent = PARTY_CONFIG.tips.clothingSize;
   if (tipShoeEl && PARTY_CONFIG.tips?.shoeSize) tipShoeEl.textContent = PARTY_CONFIG.tips.shoeSize;
@@ -177,7 +181,7 @@ function initPartyConfig() {
   const copyBtn = document.getElementById("btn-copy-address");
   if (copyBtn && PARTY_CONFIG.location) {
     copyBtn.addEventListener("click", () => {
-      const fullAddr = `${PARTY_CONFIG.location.name}, ${PARTY_CONFIG.location.address} - ${PARTY_CONFIG.location.cityState}`;
+      const fullAddr = fullAddress;
       navigator.clipboard.writeText(fullAddr).then(() => {
         playTone(659.25, 0.15, "triangle");
         copyBtn.innerHTML = "<span>✅</span> Endereço Copiado!";
@@ -195,7 +199,7 @@ function initPartyConfig() {
   if (googleCalBtn) {
     const title = encodeURIComponent("Aniversário de 1 Ano do Noah - Noah Story 1 🤠🚀");
     const details = encodeURIComponent("Churrasco Americano do Xerife Noah! Venha comemorar com a família no quartel-general das brincadeiras.");
-    const location = encodeURIComponent(`${PARTY_CONFIG.location.name}, ${PARTY_CONFIG.location.address}`);
+    const location = encodeURIComponent(fullAddress);
     const dates = "20270116T143000Z/20270116T220000Z";
     googleCalBtn.href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
   }
