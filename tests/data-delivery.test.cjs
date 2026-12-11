@@ -68,14 +68,14 @@ test('hospedagem estática consulta o Apps Script e envia a senha no corpo, sem 
     payload = JSON.parse(init.body);
     return Response.json({ result: 'success', source: 'sheet', rsvps: [], messages: [] });
   });
-  assert.equal((await state.context.api.request('dashboard', { password: 'noah2027' })).source, 'sheet');
-  assert.equal(payload.password, 'noah2027');
+  assert.equal((await state.context.api.request('dashboard', { password: 'test-only-admin-password' })).source, 'sheet');
+  assert.equal(payload.password, 'test-only-admin-password');
 });
 
 test('rota estática que devolve HTML também usa a planilha', async () => {
   const state = browser(async url => url.startsWith('/') ? new Response('<html>convite</html>')
     : Response.json({ result: 'success', source: 'sheet', rsvps: [], messages: [] }));
-  assert.equal((await state.context.api.request('dashboard', { password: 'noah2027' })).source, 'sheet');
+  assert.equal((await state.context.api.request('dashboard', { password: 'test-only-admin-password' })).source, 'sheet');
 });
 
 test('ACK de servidor antigo sem destino confirmado usa gravação direta identificada', async () => {

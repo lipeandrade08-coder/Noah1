@@ -26,6 +26,8 @@ O teste de conexão reutiliza a mesma linha. Os testes de desenvolvimento usam u
 
 ## Atualizar a implantação
 
+Antes de uma nova implantação, configure `NOAH_ADMIN_PASSWORD` em **Configurações do projeto → Propriedades do script**. O valor deve permanecer privado. Sem essa propriedade, o novo código recusa o acesso ao painel.
+
 Após editar `google-apps-script.js`, copie o conteúdo para o projeto vinculado à planilha. Salve e abra **Implantar → Gerenciar implantações → Editar → Nova versão**. Atualize a implantação existente para manter a URL `/exec`.
 
 Quando trocar a URL, salve-a no Painel dos Pais para o servidor e atualize `js/config.js` na publicação estática.

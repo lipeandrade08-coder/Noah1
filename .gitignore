@@ -10,3 +10,6 @@ data/hunters.json
 data/backups/
 
 dist/
+
+.env
+.env.*

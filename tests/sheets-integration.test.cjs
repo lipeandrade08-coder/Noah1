@@ -12,11 +12,11 @@ test('Apps Script autentica o resumo e lê a mesma origem dos registros', () => 
   const f = fixture();
   assert.equal(f.post(registration).result, 'success');
   assert.equal(f.post({ action: 'dashboard', password: 'errada' }).result, 'error');
-  const data = f.post({ action: 'dashboard', password: 'noah2027' });
+  const data = f.post({ action: 'dashboard', password: fixture.ADMIN_PASSWORD });
   assert.equal(data.source, 'sheet');
   const result = records.dashboard(data);
   assert.equal(result.summary.people, 4);
-  assert.equal(result.summary.favors, 3);
+  assert.equal(result.summary.favors, 5);
   assert.equal(result.summary.messages, 1);
   assert.equal(data.messages[0].recipient, 'Pequeno Xerife Noah');
   assert.equal(f.sheets.get('Recados para o Noah').rows.length, 2);
@@ -32,7 +32,7 @@ test('recados são confirmados, idempotentes, públicos sem dados de contato e a
   const publicData = f.post({ action: 'publicMessages' });
   assert.equal(publicData.messages.length, 2);
   assert.ok(publicData.messages.every(item => !('phone' in item) && !('ticketCode' in item) && !('rsvpId' in item)));
-  assert.equal(f.post({ action: 'archiveMessage', id: 'message-1', password: 'noah2027' }).result, 'success');
+  assert.equal(f.post({ action: 'archiveMessage', id: 'message-1', password: fixture.ADMIN_PASSWORD }).result, 'success');
   f.post(message);
   assert.equal(f.post({ action: 'publicMessages' }).messages.length, 1);
   assert.equal(f.sheets.get('Recados para o Noah').rows[2][7], 'archived');
@@ -42,12 +42,12 @@ test('recados são confirmados, idempotentes, públicos sem dados de contato e a
 test('voucher só pode ser entregue uma vez e cancelamento atualiza o resumo da planilha', () => {
   const f = fixture();
   f.post(registration);
-  const action = { action: 'redeemVoucher', password: 'noah2027', code: 'VOUCH-RED-TEST1234-1' };
+  const action = { action: 'redeemVoucher', password: fixture.ADMIN_PASSWORD, code: 'VOUCH-RED-TEST1234-1' };
   assert.equal(f.post(action).result, 'success');
   assert.equal(f.post(action).result, 'error');
-  assert.equal(records.dashboard(f.post({ action: 'dashboard', password: 'noah2027' })).rsvps[0].vouchers[0].redeemed, true);
-  assert.equal(f.post({ action: 'cancelRsvp', password: 'noah2027', id: registration.recordId }).result, 'success');
-  assert.equal(records.dashboard(f.post({ action: 'dashboard', password: 'noah2027' })).summary.people, 0);
+  assert.equal(records.dashboard(f.post({ action: 'dashboard', password: fixture.ADMIN_PASSWORD })).rsvps[0].vouchers[0].redeemed, true);
+  assert.equal(f.post({ action: 'cancelRsvp', password: fixture.ADMIN_PASSWORD, id: registration.recordId }).result, 'success');
+  assert.equal(records.dashboard(f.post({ action: 'dashboard', password: fixture.ADMIN_PASSWORD })).summary.people, 0);
   assert.equal(f.sheets.get('Confirmações').rows.length, 2);
 });
 
@@ -58,7 +58,7 @@ test('distintivo continua exigindo formulário e fica visível no painel', () =>
   assert.equal(f.post(hunter).result, 'error');
   f.post(registration);
   assert.equal(f.post(hunter).result, 'success');
-  const data = records.dashboard(f.post({ action: 'dashboard', password: 'noah2027' }));
+  const data = records.dashboard(f.post({ action: 'dashboard', password: fixture.ADMIN_PASSWORD }));
   assert.equal(data.summary.badges, 1);
   assert.equal(data.rsvps[0].badgeStatus, 'Sim');
 });
@@ -70,15 +70,16 @@ test('planilha separa vouchers por idade, exige escolha e mantém histórico de 
   assert.equal(f.post(data).result, 'success');
   let rows = f.sheets.get('Vouchers').rows;
   assert.deepEqual(rows.slice(1).map(row => [row[2], row[3], row[5], row[6]]),
-    [[0, 'Criança', 2, 'Disponível'], [12, 'Criança', 2, 'Disponível'], [13, 'Pré-adolescente', 1, 'Disponível'], [17, 'Pré-adolescente', 1, 'Disponível']]);
-  const action = { action: 'redeemVoucher', password: 'noah2027', code: 'VOUCH-GOLD-TEST1234-4' };
+    [[0, 'Criança', 3, 'Disponível'], [12, 'Criança', 3, 'Disponível'], [13, 'Pré-adolescente', 2, 'Disponível'], [17, 'Pré-adolescente', 2, 'Disponível']]);
+  const action = { action: 'redeemVoucher', password: fixture.ADMIN_PASSWORD, code: 'VOUCH-GOLD-TEST1234-4' };
   assert.equal(f.post(action).result, 'success');
   assert.equal(f.post(action).result, 'error');
   assert.equal(rows[4][6], 'Entregue');
+  assert.equal(f.sheets.get('Entregas de lembrancinhas').rows[1][4], 2);
   assert.deepEqual(f.sheets.get('Entregas de lembrancinhas').rows[1].slice(6), [17, 'Pré-adolescente']);
-  f.post({ action: 'dashboard', password: 'noah2027' });
+  f.post({ action: 'dashboard', password: fixture.ADMIN_PASSWORD });
   assert.equal(rows.length, 5);
-  assert.equal(f.post({ action: 'cancelRsvp', password: 'noah2027', id: registration.recordId }).result, 'success');
+  assert.equal(f.post({ action: 'cancelRsvp', password: fixture.ADMIN_PASSWORD, id: registration.recordId }).result, 'success');
   assert.ok(rows.slice(1).every(row => row[6] === 'Cancelado'));
   assert.equal(f.sheets.get('Entregas de lembrancinhas').rows.length, 2);
 });
@@ -89,6 +90,14 @@ test('a fase oficial recusa filas antigas e não recria registros dos testes', (
   assert.equal(f.post({ ...registration, campaignId: 'fase-de-testes' }).result, 'error');
   assert.equal(f.sheets.size, 0);
   assert.equal(f.post(registration).result, 'success');
-  assert.equal(f.post({ action: 'redeemVoucher', password: 'noah2027', code: 'VOUCH-RED-TEST1234-1', campaignId: 'fase-de-testes' }).result, 'error');
+  assert.equal(f.post({ action: 'redeemVoucher', password: fixture.ADMIN_PASSWORD, code: 'VOUCH-RED-TEST1234-1', campaignId: 'fase-de-testes' }).result, 'error');
   assert.equal(f.sheets.get('Entregas de lembrancinhas').rows.length, 1);
+});
+
+
+test('painel sem senha configurada recusa acesso, mantendo os recados públicos disponíveis', () => {
+  const f = fixture({ adminPassword: null });
+  assert.equal(f.post({ action: 'dashboard', password: '' }).result, 'error');
+  assert.equal(f.post({ action: 'dashboard', password: fixture.ADMIN_PASSWORD }).result, 'error');
+  assert.equal(f.post({ action: 'publicMessages' }).result, 'success');
 });

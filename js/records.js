@@ -12,7 +12,7 @@ const NoahRecords = (() => {
       const code = `VOUCH-${age <= 12 ? "RED" : "GOLD"}-${record.ticketCode.replace("NOAH-1-", "")}-${sequence++}`;
       const saved = deliveries.find(item => item.code === code) || (record.vouchers || []).find(item => item.code === code);
       return [{ code, type, age, label: age <= 12 ? "Criança (0 a 12 anos)" : "Pré-adolescente (13 a 17 anos)",
-        childName: `${child.name || "Criança"} (${age} anos)`, qty: age <= 12 ? 2 : 1,
+        childName: `${child.name || "Criança"} (${age} anos)`, qty: age <= 12 ? 3 : 2,
         redeemed: Boolean(saved?.redeemed), redeemedAt: saved?.redeemedAt || null }];
     });
   }
@@ -42,8 +42,8 @@ const NoahRecords = (() => {
         const age = Number(child.age);
         if (!Number.isInteger(age) || age < 0 || age > 17) continue;
         known++;
-        if (age <= 12) { summary.kids++; summary.favors += 2; }
-        else { summary.teens++; summary.favors++; }
+        if (age <= 12) { summary.kids++; summary.favors += 3; }
+        else { summary.teens++; summary.favors += 2; }
       }
       summary.missingAges += Math.max(0, children - known);
     }

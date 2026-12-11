@@ -1993,7 +1993,7 @@ async function refreshAdminData(snapshot) {
     document.getElementById("sheet-sync-status").textContent = "O resumo e os recados são consultados diretamente " + (data.source === "sheet" ? "na " : "no ") + source + ".";
     document.getElementById("admin-summary-note").textContent = data.summary.missingAges
       ? data.summary.missingAges + " criança(s) sem idade informada: o total de pessoas está incluído, mas as lembrancinhas dessas crianças ainda não podem ser calculadas."
-      : "Lembrancinhas: 2 por criança de 0 a 12 anos e 1 por pré-adolescente de 13 a 17 anos, entre as presenças confirmadas.";
+      : "Lembrancinhas: 3 por criança de 0 a 12 anos e 2 por pré-adolescente de 13 a 17 anos, entre as presenças confirmadas.";
     renderAdminGuestsTable(document.getElementById("admin-guest-search").value.toLowerCase());
     renderAdminVouchersTable();
     renderAdminMessagesList();

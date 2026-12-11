@@ -135,7 +135,8 @@ function acaoNoah(book, data) {
       return { id: item.id, author: item.author, message: item.message, recipient: item.recipient, createdAt: item.createdAt, status: "approved" };
     }) };
   }
-  var password = PropertiesService.getScriptProperties().getProperty("NOAH_ADMIN_PASSWORD") || "noah2027";
+  var password = PropertiesService.getScriptProperties().getProperty("NOAH_ADMIN_PASSWORD");
+  if (!password) throw new Error("Configure NOAH_ADMIN_PASSWORD nas propriedades do Apps Script para acessar o painel.");
   if (!data.password || String(data.password) !== password) throw new Error("Senha dos pais incorreta.");
   if (data.action === "dashboard") return painelNoah(book);
   if (data.action === "archiveMessage") {
@@ -176,7 +177,7 @@ function acaoNoah(book, data) {
         var type = age <= 12 ? "RED" : "GOLD";
         var code = "VOUCH-" + type + "-" + record.ticketCode.replace("NOAH-1-", "") + "-" + sequence++;
         if (code === data.code) match = { code: code, name: child.name || "Criança", age: age,
-          category: age <= 12 ? "Criança" : "Pré-adolescente", guest: record.name, qty: age <= 12 ? 2 : 1, id: record.id };
+          category: age <= 12 ? "Criança" : "Pré-adolescente", guest: record.name, qty: age <= 12 ? 3 : 2, id: record.id };
       });
     });
     if (!match) throw new Error("Voucher não encontrado entre as presenças confirmadas.");
@@ -212,7 +213,7 @@ function sincronizarVouchersNoah(book, registrations) {
       active[code] = true;
       var delivery = deliveries.find(function(row) { return String(row[0]) === code; });
       var values = [code, textoNoah(child.name || "Criança"), age, age <= 12 ? "Criança" : "Pré-adolescente",
-        textoNoah(record.name), age <= 12 ? 2 : 1, delivery ? "Entregue" : "Disponível",
+        textoNoah(record.name), age <= 12 ? 3 : 2, delivery ? "Entregue" : "Disponível",
         delivery ? dataISOnoah(delivery[1]) : "", record.id, record.ticketCode];
       var index = previous.findIndex(function(row) { return String(row[0]) === code; });
       var destination = index < 0 ? sheet.getLastRow() + 1 : index + 2;
@@ -408,5 +409,5 @@ function doPost(e) {
 }
 
 function doGet() {
-  return respostaNoah({ result: "active", version: 9, campaignId: NOAH_CAMPAIGN, message: "Convite em uso oficial. Confirmações, distintivos, recados e vouchers conectados à planilha." });
+  return respostaNoah({ result: "active", version: 10, campaignId: NOAH_CAMPAIGN, message: "Convite em uso oficial. Confirmações, distintivos, recados e vouchers conectados à planilha." });
 }

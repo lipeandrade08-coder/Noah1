@@ -297,8 +297,10 @@ async function handleRequest(req, res) {
         return sendJson(res, /[Ss]enha/.test(error.message) ? 401 : 502, { success: false, message: error.message });
       }
     }
-    if (data.action !== 'publicMessages' && data.password !== (process.env.NOAH_ADMIN_PASSWORD || 'noah2027')) {
-      return sendJson(res, 401, { success: false, message: 'Senha dos pais incorreta.' });
+    if (data.action !== 'publicMessages') {
+      const password = process.env.NOAH_ADMIN_PASSWORD;
+      if (!password) return sendJson(res, 503, { success: false, message: 'Configure NOAH_ADMIN_PASSWORD no servidor para acessar o painel.' });
+      if (!data.password || data.password !== password) return sendJson(res, 401, { success: false, message: 'Senha dos pais incorreta.' });
     }
     const rsvps = readJsonFile(RSVPS_FILE);
     const stored = readJsonFile(MESSAGES_FILE);

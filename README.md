@@ -72,8 +72,8 @@ Site de convite digital cinematográfico, animado e interativo, inspirado no uni
      - Nome do responsável e quantidade de convidados.
      - **QR Code exclusivo gerado em tempo real**.
      - **Vouchers de Lembrancinhas com identificação única**:
-       * Crianças de 0 a 12 anos: **Voucher Rosa (2 lembrancinhas)**
-       * Pré-adolescentes de 13 a 17 anos: **Voucher Azul (1 lembrancinha)**
+       * Crianças de 0 a 12 anos: **Voucher Rosa (3 lembrancinhas)**
+       * Pré-adolescentes de 13 a 17 anos: **Voucher Azul (2 lembrancinhas)**
      - Botão para **Baixar o Ingresso em Imagem (PNG)** com alta resolução ou compartilhar no WhatsApp!
 
 10. **💌 Mural de Recados para o Futuro (Cápsula do Tempo):**
@@ -82,7 +82,7 @@ Site de convite digital cinematográfico, animado e interativo, inspirado no uni
     - Exibição de mensagens aprovadas em cartões polaroid fofos.
 
 11. **⚙️ Painel dos Pais (Área Administrativa Privada):**
-    - Acesso protegido por PIN/senha: **`noah2027`**.
+    - Acesso protegido por senha configurada de forma privada em `NOAH_ADMIN_PASSWORD`.
     - **Dashboard em Tempo Real**: Total de respostas, pessoas confirmadas, adultos, crianças (0-12), pré-adolescentes (13-17) e lembrancinhas previstas.
     - **Gerenciamento de Convidados**: busca em tempo real, ver ingresso/QR Code de qualquer convidado, excluir confirmações.
     - **Validador de Lembrancinhas na Festa**: validação de vouchers por código com baixa instantânea e bloqueio contra uso duplicado.
@@ -114,7 +114,9 @@ http://SEU_IP_LOCAL:3000
 (Exemplo: `http://192.168.1.15:3000`)
 
 ### 3. Senha do Painel Administrativo dos Pais:
-- Senha: **`noah2027`**
+- Antes de publicar o Apps Script, configure `NOAH_ADMIN_PASSWORD` em **Configurações do projeto → Propriedades do script**.
+- No Node sem integração Google, configure a variável de ambiente `NOAH_ADMIN_PASSWORD`.
+- Não há senha de uso real no repositório. A integração já implantada continua independente do código salvo no Git.
 
 ### Responsividade e reenvio das confirmações
 

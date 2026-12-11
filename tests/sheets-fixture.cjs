@@ -2,7 +2,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-function fixture() {
+const ADMIN_PASSWORD = 'test-only-admin-password';
+function fixture({ adminPassword = ADMIN_PASSWORD } = {}) {
   const sheets = new Map();
   class Sheet {
     constructor() { this.rows = []; this.heights = new Map(); }
@@ -37,10 +38,11 @@ function fixture() {
     SpreadsheetApp: { getActiveSpreadsheet: () => book, flush() {} },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: text => ({ text, setMimeType() { return this; } }) },
     LockService: { getScriptLock: () => ({ tryLock: () => true, releaseLock() {} }) },
-    PropertiesService: { getScriptProperties: () => ({ getProperty: () => null }) },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: key => key === 'NOAH_ADMIN_PASSWORD' ? adminPassword : null }) },
     Utilities: { getUuid: () => require('node:crypto').randomUUID(), formatDate: () => '19/11/2026 12:00:00' }
   });
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../google-apps-script.js'), 'utf8'), context);
   return { sheets, context, post: data => JSON.parse(context.doPost({ postData: { contents: JSON.stringify({ campaignId: 'noah-live-20261123-01', ...data }) } }).text) };
 }
 module.exports = fixture;
+module.exports.ADMIN_PASSWORD = ADMIN_PASSWORD;

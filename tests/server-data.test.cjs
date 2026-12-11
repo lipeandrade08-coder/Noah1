@@ -47,7 +47,7 @@ test('servidor usa a planilha como origem e recupera recados sem duplicação ap
     assert.equal((await fetch(base + '/js/data-api.js')).status, 200);
     const local = await fetch(base + '/api/rsvp').then(response => response.json());
     assert.equal(local.rsvps.length, 0);
-    const dashboard = await post('/api/invite-data', { action: 'dashboard', password: 'noah2027' });
+    const dashboard = await post('/api/invite-data', { action: 'dashboard', password: fixture.ADMIN_PASSWORD });
     assert.equal(dashboard.data.source, 'sheet');
     assert.equal(dashboard.data.rsvps[0].name, 'Convidado da planilha');
     assert.equal((await post('/api/invite-data', { action: 'dashboard', password: 'errada' })).status, 401);
@@ -63,7 +63,7 @@ test('servidor usa a planilha como origem e recupera recados sem duplicação ap
     const waiting = { ...record, id: 'capsule-pending-2' };
     const pending = await post('/api/messages', waiting);
     assert.equal(pending.data.message.sheetSync.status, 'pending');
-    assert.equal((await post('/api/invite-data', { action: 'dashboard', password: 'noah2027' })).status, 502);
+    assert.equal((await post('/api/invite-data', { action: 'dashboard', password: fixture.ADMIN_PASSWORD })).status, 502);
     failing = false;
     assert.equal((await post('/api/messages', waiting)).data.message.sheetSync.status, 'synced');
     assert.equal(f.sheets.get('Recados para o Noah').rows.filter(row => row[0] === waiting.id).length, 1);
@@ -85,10 +85,10 @@ test('servidor usa a planilha como origem e recupera recados sem duplicação ap
     const claim = { id: 'hunter-live-12345678', name: guest.name, rsvpId: guest.id, ticketCode: guest.ticketCode, found: [1, 2, 3, 4, 5] };
     assert.equal((await post('/api/hunters', { ...claim, rsvpId: 'sem-formulario' })).status, 409);
     assert.equal((await post('/api/hunters', claim)).data.hunter.sheetSync.status, 'synced');
-    const delivery = { action: 'redeemVoucher', password: 'noah2027', code: 'VOUCH-GOLD-LIVEQA-2' };
+    const delivery = { action: 'redeemVoucher', password: fixture.ADMIN_PASSWORD, code: 'VOUCH-GOLD-LIVEQA-2' };
     assert.equal((await post('/api/invite-data', delivery)).status, 200);
     assert.equal((await post('/api/invite-data', delivery)).status, 502);
-    const final = (await post('/api/invite-data', { action: 'dashboard', password: 'noah2027' })).data;
+    const final = (await post('/api/invite-data', { action: 'dashboard', password: fixture.ADMIN_PASSWORD })).data;
     const normalized = require('../js/records').dashboard(final);
     assert.equal(normalized.summary.badges, 1);
     assert.equal(normalized.rsvps.find(r => r.id === guest.id).vouchers[1].redeemed, true);
