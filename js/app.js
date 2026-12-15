@@ -1428,8 +1428,8 @@ function initRsvpForm() {
           ${Array.from({ length: 18 }, (_, age) => `<option value="${age}" ${String(defaultAge) === String(age) ? "selected" : ""}>${age === 0 ? "Menos de 1 ano" : age + (age === 1 ? " ano" : " anos")}</option>`).join("")}
         </select>
       </label>
-      <label class="child-field-label">Número do calçado (opcional)
-        <input type="text" class="form-input child-shoe-size-input" inputmode="numeric" pattern="[1-9][0-9]" maxlength="2" placeholder="Ex.: 25" title="Informe a numeração brasileira com dois dígitos.">
+      <label class="child-field-label">Número do calçado (obrigatório)
+        <input type="text" class="form-input child-shoe-size-input" required inputmode="numeric" pattern="[1-9][0-9]" maxlength="2" placeholder="Ex.: 25" title="Informe a numeração brasileira com dois dígitos.">
         <small>Para ajudar a separar os tamanhos na estação de Crocs.</small>
       </label>
       <button type="button" class="btn-remove-child-row" title="Remover criança ou adolescente">&times;</button>
@@ -1495,9 +1495,7 @@ function initRsvpForm() {
           }
           const shoeSizeInput = row.querySelector(".child-shoe-size-input");
           if (!shoeSizeInput.reportValidity()) return;
-          const child = { name: childName.value.trim(), age: Number(ageInput.value) };
-          if (shoeSizeInput.value) child.shoeSize = Number(shoeSizeInput.value);
-          childrenDetails.push(child);
+          childrenDetails.push({ name: childName.value.trim(), age: Number(ageInput.value), shoeSize: Number(shoeSizeInput.value) });
         }
       }
 
