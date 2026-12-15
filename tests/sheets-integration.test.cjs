@@ -101,3 +101,19 @@ test('painel sem senha configurada recusa acesso, mantendo os recados públicos 
   assert.equal(f.post({ action: 'dashboard', password: fixture.ADMIN_PASSWORD }).result, 'error');
   assert.equal(f.post({ action: 'publicMessages' }).result, 'success');
 });
+test('numeração opcional fica por criança na planilha e não sai no mural público', () => {
+  const f = fixture();
+  const toSheetPayload = require('../js/sheet-payload');
+  const childrenDetails = [{ name: 'Criança Teste', age: 8, shoeSize: 27 }, { name: 'Jovem Teste', age: 15 }];
+  const payload = toSheetPayload({
+    id: registration.recordId, campaignId: 'noah-live-20261123-01',
+    name: registration.nome, phone: registration.telefone, presence: 'Confirmado',
+    adults: 2, children: 2, childrenDetails, ticketCode: registration.codigoIngresso,
+    createdAt: registration.issuedAt, message: 'Parabéns!'
+  }, 'rsvp', registration.revision);
+  assert.match(payload.acompanhantes, /Criança Teste \(8 anos; calçado 27\), Jovem Teste \(15 anos\)/);
+  assert.equal(f.post(payload).result, 'success');
+  const data = f.post({ action: 'dashboard', password: fixture.ADMIN_PASSWORD });
+  assert.deepEqual(data.rsvps[0].childrenDetails, childrenDetails);
+  assert.doesNotMatch(JSON.stringify(f.post({ action: 'publicMessages' })), /shoeSize|calçado 27/);
+});
