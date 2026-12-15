@@ -12,7 +12,11 @@ function NoahSheetPayload(record, kind, revision = record.sheetSync?.revision) {
       issuedAt: record.updatedAt || record.completedAt
     };
   }
-  const kids = (record.childrenDetails || []).map(child => `${child.name} (${child.age} anos)`).join(', ');
+  const kids = (record.childrenDetails || []).map(child => {
+    const size = Number(child.shoeSize);
+    const sizeLabel = Number.isInteger(size) && size >= 10 && size <= 99 ? `; calçado ${size}` : '';
+    return `${child.name} (${child.age} anos${sizeLabel})`;
+  }).join(', ');
   return {
     kind: 'rsvp', campaignId: record.campaignId, recordId: record.id, revision,
     issuedAt: record.updatedAt || record.createdAt,
